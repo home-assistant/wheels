@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name    = "builder"
 version = "2.1.0"
-license = {text = "Apache-2.0"}
+license = "Apache-2.0"
 description = "Home Assistant Python wheels builder."
 authors = [
     {name = "The Home Assistant Authors", email = "hello@home-assistant.io"}
