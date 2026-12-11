@@ -1,4 +1,5 @@
 ARG BUILD_FROM
+FROM rust:alpine AS rust
 FROM ${BUILD_FROM}
 
 ARG \
@@ -9,6 +10,8 @@ ARG \
 SHELL ["/bin/bash", "-exo", "pipefail", "-c"]
 
 COPY rootfs /
+COPY --from=rust /usr/local/rustup /usr/local/rustup
+COPY --from=rust /usr/local/cargo /usr/local/cargo
 
 # Install requirements
 RUN \
@@ -24,7 +27,6 @@ RUN \
         linux-headers \
         autoconf \
         automake \
-        cargo \
         libffi \
     && apk add --no-cache --virtual .build-dependencies \
         libffi-dev \
@@ -35,6 +37,9 @@ RUN \
 
 # Set build environment information
 ENV \
+    RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:$PATH \
     ARCH=${BUILD_ARCH} \
     ABI=${CPYTHON_ABI}
 
