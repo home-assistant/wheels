@@ -24,10 +24,13 @@ RUN \
         linux-headers \
         autoconf \
         automake \
-        cargo \
+        rustup \
         libffi \
     && apk add --no-cache --virtual .build-dependencies \
         libffi-dev \
+    && RUSTUP_HOME=/usr/local/rustup \
+        CARGO_HOME=/usr/local/cargo \
+        rustup-init -y --profile minimal \
     && pip3 install \
         -r /usr/src/builder/requirements.txt \
         -r /usr/src/builder/requirements_${CPYTHON_ABI}.txt \
@@ -35,6 +38,9 @@ RUN \
 
 # Set build environment information
 ENV \
+    RUSTUP_HOME=/usr/local/rustup \
+    CARGO_HOME=/usr/local/cargo \
+    PATH=/usr/local/cargo/bin:$PATH \
     ARCH=${BUILD_ARCH} \
     ABI=${CPYTHON_ABI}
 
